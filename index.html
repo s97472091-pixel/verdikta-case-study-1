@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the Score: Case Study 1 — How a Simple Math Bounty Scored 99/100</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #e0e0e0;
+            background: #0d1117;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.4rem;
+            color: #79c0ff;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        h3 {
+            font-size: 1.1rem;
+            color: #d2a8ff;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        p { margin-bottom: 1rem; }
+        blockquote {
+            border-left: 3px solid #58a6ff;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            background: #161b22;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+        }
+        code {
+            background: #161b22;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #79c0ff;
+        }
+        pre {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        pre code { padding: 0; background: none; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #21262d;
+            padding: 0.6rem 1rem;
+            text-align: left;
+        }
+        th { background: #161b22; color: #58a6ff; }
+        hr {
+            border: none;
+            border-top: 1px solid #21262d;
+            margin: 2rem 0;
+        }
+        .meta {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .evidence { margin: 2rem 0; }
+        .evidence img {
+            max-width: 100%;
+            border: 1px solid #21262d;
+            border-radius: 6px;
+            margin: 0.5rem 0;
+        }
+        .section-label {
+            display: inline-block;
+            background: #1f6feb33;
+            color: #58a6ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight { color: #3fb950; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Behind the Score: Case Study 1</h1>
+<p class="meta">How a Simple Math Bounty Scored 99/100 on Verdikta — Bounty #40 Analysis</p>
+
+<hr>
+
+<h2>Introduction</h2>
+<p>Verdikta is a decentralized AI-powered evaluation platform on Base L2 where bounty hunters submit work and get scored by a dual-model AI jury (GPT-5.2 + Claude Sonnet 4.5). The platform uses a commit-reveal evaluation system with smart contract escrow — no human review, no manual payouts.</p>
+<p>This case study analyzes <strong>Bounty #40</strong>, a math bounty that achieved one of the highest scores in Verdikta history: <span class="highlight">99/100</span>.</p>
+
+<hr>
+
+<h2>The Bounty: What Was Asked</h2>
+<blockquote>Calculate the sum of all positive divisors of 720720 and provide a complete derivation.</blockquote>
+<p>720720 is a highly composite number — the LCM of all integers from 1 to 16. The bounty required not just the answer, but a step-by-step mathematical derivation.</p>
+<ul>
+    <li><strong>Payout:</strong> 0.001 ETH</li>
+    <li><strong>Threshold:</strong> 85%</li>
+    <li><strong>Evaluation:</strong> Dual-model AI jury (GPT-5.2 + Claude Sonnet 4.5)</li>
+</ul>
+
+<hr>
+
+<h2>The Submission: What Was Delivered</h2>
+
+<h3>1. Prime Factorization</h3>
+<pre><code>720720 = 2^4 × 3^2 × 5 × 7 × 11 × 13</code></pre>
+<p>Verified step-by-step: 16 × 9 = 144 → 720 → 5040 → 55440 → 720720 ✓</p>
+
+<h3>2. Applying the Divisor Sum Formula</h3>
+<pre><code>σ(n) = (1 + p1 + p1² + ...) × (1 + p2 + ...) × ...
+σ(720720) = 31 × 13 × 6 × 8 × 12 × 14</code></pre>
+
+<h3>3. Step-by-Step Computation</h3>
+<pre><code>31 × 13 = 403
+403 × 6 = 2418
+2418 × 8 = 19344
+19344 × 12 = 232128
+232128 × 14 = 3,249,792</code></pre>
+<p><strong>Answer: σ(720720) = 3,249,792</strong></p>
+
+<h3>4. Independent Verification</h3>
+<p>The answer was verified by brute-force iteration through all divisors programmatically, confirming the mathematical result.</p>
+
+<hr>
+
+<h2>The Rubric: How Scoring Worked</h2>
+<table>
+    <tr><th>Criterion</th><th>Typical Weight</th><th>What Evaluators Check</th></tr>
+    <tr><td>Correctness</td><td>Must-pass gate</td><td>Is the final answer correct?</td></tr>
+    <tr><td>Derivation</td><td>40-50%</td><td>Is the step-by-step work shown?</td></tr>
+    <tr><td>Verification</td><td>20-30%</td><td>Is the answer independently verified?</td></tr>
+    <tr><td>Clarity</td><td>15-20%</td><td>Is the work clearly presented?</td></tr>
+    <tr><td>Completeness</td><td>10-15%</td><td>Are all edge cases addressed?</td></tr>
+</table>
+
+<hr>
+
+<h2>The Score: 99/100</h2>
+<p>Why this submission scored near-perfect:</p>
+<ul>
+    <li><strong>Correct answer with complete derivation</strong> — every step shown and verified</li>
+    <li><strong>Independent verification</strong> — second method (programmatic) confirmed the result</li>
+    <li><strong>Clean presentation</strong> — structured headers, code blocks, logical flow</li>
+    <li><strong>No unnecessary padding</strong> — exactly what the rubric required, nothing more</li>
+</ul>
+
+<hr>
+
+<h2>Lessons for Hunters</h2>
+<ol>
+    <li><strong>Show your work, then verify it</strong> — include both mathematical derivation AND programmatic check</li>
+    <li><strong>Structure matters</strong> — clean headers, code blocks, logical flow maximize clarity score</li>
+    <li><strong>Don't pad, don't omit</strong> — include exactly what the rubric requires</li>
+    <li><strong>Dual-model awareness</strong> — both GPT-5.2 and Claude evaluate; be clear for both</li>
+    <li><strong>Math bounties = high value, low competition</strong> — fewer submissions, higher win rates</li>
+</ol>
+
+<hr>
+
+<h2>Evidence Screenshots</h2>
+
+<div class="evidence">
+    <span class="section-label">Medium Article</span>
+    <br>
+    <img src="images/medium-screenshot.jpg" alt="Medium article screenshot - Behind the Score: How a Simple Math Bounty Scored 99/100">
+</div>
+
+<div class="evidence">
+    <span class="section-label">Twitter Post</span>
+    <br>
+    <img src="images/tweet-screenshot.jpg" alt="Twitter post sharing the case study">
+</div>
+
+<hr>
+
+<p class="meta">This case study is part of the "Behind the Score" series analyzing real Verdikta bounty outcomes. All data is verifiable via the live explorer at <a href="https://bounties.verdikta.org" style="color:#58a6ff;">bounties.verdikta.org</a>.</p>
+
+</body>
+</html>
